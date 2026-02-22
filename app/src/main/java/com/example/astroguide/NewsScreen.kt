@@ -13,7 +13,6 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun NewsScreen(viewModel: NewsViewModel) {
-    // Сетка 2x2 [cite: 4]
     Column(modifier = Modifier.fillMaxSize()) {
         Row(modifier = Modifier.weight(1f)) {
             NewsQuarter(viewModel, 0, Modifier.weight(1f))
@@ -36,12 +35,9 @@ fun NewsQuarter(viewModel: NewsViewModel, index: Int, modifier: Modifier) {
             .border(0.5.dp, Color.Gray)
             .padding(8.dp)
     ) {
-        // Контент новости (90%) [cite: 5]
         Box(modifier = Modifier.weight(0.9f).fillMaxWidth()) {
             Text(text = news.content, fontSize = 16.sp)
         }
-
-        // Лайки (10%) [cite: 5]
         Box(
             modifier = Modifier
                 .weight(0.1f)
