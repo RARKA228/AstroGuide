@@ -3,23 +3,21 @@ package com.example.astroguide
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.astroguide.ui.theme.AstroGuideTheme
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.viewinterop.AndroidView
+import com.example.astroguide.opengl.MyGLSurfaceView
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val newsViewModel: NewsViewModel = viewModel()
-            NewsScreen(viewModel = newsViewModel)
+            AndroidView(
+                factory = { context ->
+                    MyGLSurfaceView(context)
+                },
+                modifier = Modifier.fillMaxSize()
+            )
         }
     }
 }

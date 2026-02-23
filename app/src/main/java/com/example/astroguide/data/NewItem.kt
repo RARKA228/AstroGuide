@@ -1,4 +1,4 @@
-package com.example.astroguide
+package com.example.astroguide.data
 
 data class NewsItem(
     val id: Int,

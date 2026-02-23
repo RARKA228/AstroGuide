@@ -1,8 +1,9 @@
-package com.example.astroguide
+package com.example.astroguide.viewmodel
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.astroguide.data.NewsItem
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.random.Random
@@ -22,10 +23,10 @@ class NewsViewModel : ViewModel() {
         viewModelScope.launch {
             while (true) {
                 delay(5000)
-                val indexToReplace = Random.nextInt(4)
+                val indexToReplace = Random.Default.nextInt(4)
                 var nextNews: NewsItem
                 do {
-                    nextNews = allNews[Random.nextInt(10)]
+                    nextNews = allNews[Random.Default.nextInt(10)]
                 } while (displayedNews.contains(nextNews))
 
                 displayedNews[indexToReplace] = nextNews
