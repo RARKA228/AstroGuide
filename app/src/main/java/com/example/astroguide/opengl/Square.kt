@@ -7,19 +7,18 @@ import java.nio.FloatBuffer
 
 class Square {
     private val vertices = floatArrayOf(
-        -1.0f,  1.0f, 0.0f,  // top left
-        -1.0f, -1.0f, 0.0f,  // bottom left
-        1.0f, -1.0f, 0.0f,  // bottom right
-        1.0f,  1.0f, 0.0f   // top right
+        -1.0f,  1.0f, 0.0f,
+        -1.0f, -1.0f, 0.0f,
+        1.0f, -1.0f, 0.0f,
+        1.0f,  1.0f, 0.0f
     )
 
     private val textureCoords = floatArrayOf(
-        0.0f, 0.0f,
-        0.0f, 1.0f,
-        1.0f, 1.0f,
-        1.0f, 0.0f
+        0f, 0f,
+        0f, 4f,
+        4f, 4f,
+        4f, 0f
     )
-
     private val drawOrder = shortArrayOf(0, 1, 2, 0, 2, 3)
 
     private val vertexBuffer: FloatBuffer = ByteBuffer.allocateDirect(vertices.size * 4).run {
@@ -37,7 +36,6 @@ class Square {
         asShortBuffer().apply { put(drawOrder); position(0) }
     }
 
-    // Шейдеры (простейшие программы для отрисовки текстуры)
     private val vertexShaderCode = """
         uniform mat4 uMVPMatrix;
         attribute vec4 vPosition;
