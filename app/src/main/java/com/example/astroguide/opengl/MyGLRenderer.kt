@@ -21,7 +21,6 @@ class MyGLRenderer(private val context: Context) : GLSurfaceView.Renderer {
     private var selfRotationAngle = 0f
     private var moonAngle = 0f
 
-    // Цвета (RGBA)
     private val cSun     = floatArrayOf(1.0f, 0.8f, 0.0f, 1.0f)
     private val cMercury = floatArrayOf(0.7f, 0.7f, 0.7f, 1.0f)
     private val cVenus   = floatArrayOf(0.9f, 0.7f, 0.3f, 1.0f)
@@ -63,7 +62,7 @@ class MyGLRenderer(private val context: Context) : GLSurfaceView.Renderer {
         val earthPos = drawPlanet(vPMatrix, orbitAngle * 1.0f, 4.2f, 0.3f, cEarth)
 
         val moonMat = earthPos.clone()
-        Matrix.rotateM(moonMat, 0, moonAngle, 1f, 0f, 0f) // Вертикально
+        Matrix.rotateM(moonMat, 0, moonAngle, 1f, 0f, 0f)
         Matrix.translateM(moonMat, 0, 1.2f, 0f, 0f)
         Matrix.rotateM(moonMat, 0, selfRotationAngle * 2f, 0f, 1f, 0f)
         Matrix.scaleM(moonMat, 0, 0.25f, 0.25f, 0.25f)
