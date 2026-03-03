@@ -4,6 +4,7 @@ import android.opengl.GLES20
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
+import java.nio.ShortBuffer
 
 class Cube {
     private val vertices = floatArrayOf(
@@ -15,7 +16,7 @@ class Cube {
     private val vertexBuffer: FloatBuffer = ByteBuffer.allocateDirect(vertices.size * 4).run {
         order(ByteOrder.nativeOrder()); asFloatBuffer().apply { put(vertices); position(0) }
     }
-    private val drawListBuffer = ByteBuffer.allocateDirect(drawOrder.size * 2).run {
+    private val drawListBuffer: ShortBuffer = ByteBuffer.allocateDirect(drawOrder.size * 2).run {
         order(ByteOrder.nativeOrder()); asShortBuffer().apply { put(drawOrder); position(0) }
     }
 
@@ -30,6 +31,10 @@ class Cube {
 
     fun draw(mvpMatrix: FloatArray, color: FloatArray) {
         GLES20.glUseProgram(program)
+
+        GLES20.glEnable(GLES20.GL_BLEND)
+        GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA)
+
         val posHandle = GLES20.glGetAttribLocation(program, "vPosition").also {
             GLES20.glEnableVertexAttribArray(it)
             GLES20.glVertexAttribPointer(it, 3, GLES20.GL_FLOAT, false, 12, vertexBuffer)
@@ -42,5 +47,10 @@ class Cube {
         GLES20.glUniformMatrix4fv(matrixHandle, 1, false, mvpMatrix, 0)
 
         GLES20.glDrawElements(GLES20.GL_TRIANGLES, drawOrder.size, GLES20.GL_UNSIGNED_SHORT, drawListBuffer)
+
+        GLES20.glDisableVertexAttribArray(posHandle)
+
+        // --- ИЗМЕНЕНИЕ: Выключаем смешивание после отрисовки ---
+        GLES20.glDisable(GLES20.GL_BLEND)
     }
 }

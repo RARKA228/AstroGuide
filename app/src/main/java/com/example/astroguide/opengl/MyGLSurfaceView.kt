@@ -14,4 +14,8 @@ class MyGLSurfaceView(context: Context, attrs: AttributeSet? = null) : GLSurface
         setRenderer(renderer)
         renderMode = GLSurfaceView.RENDERMODE_CONTINUOUSLY
     }
+
+    fun getRenderer(): MyGLRenderer {
+        return renderer
+    }
 }
