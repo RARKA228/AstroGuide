@@ -29,6 +29,13 @@ class MyGLRenderer(private val context: Context) : GLSurfaceView.Renderer {
     private lateinit var mSphere: TexturedSphere
     private lateinit var mSquare: Square
     private lateinit var mRing: SaturnRing
+
+    private lateinit var mWaveSphere: WaveSphere
+
+    private lateinit var mBlackHole: BlackHole
+    private var blackHoleX = -30f
+    private var systemTime = 0f
+
     private var tSaturnRings = 0
     private var tSun = 0
     private var tMercury = 0
@@ -55,6 +62,8 @@ class MyGLRenderer(private val context: Context) : GLSurfaceView.Renderer {
         mSquare = Square()
         mRing = SaturnRing()
         mCube = Cube() // Инициализируем куб
+        mWaveSphere = WaveSphere(50, 50) // 50x50 для плавности волн
+        mBlackHole = BlackHole()
 
         tSaturnRings = TextureUtils.loadTexture(context, R.drawable.saturn_rings)
         tSun     = TextureUtils.loadTexture(context, R.drawable.sun)
@@ -90,8 +99,17 @@ class MyGLRenderer(private val context: Context) : GLSurfaceView.Renderer {
         mSquare.draw(backgroundMatrix, tGalaxy)
         GLES20.glEnable(GLES20.GL_DEPTH_TEST)
 
+        blackHoleX += 0.05f // Скорость полета
+        if (blackHoleX > 30f) blackHoleX = -30f
+
+        val bhMatrix = vPMatrix.clone()
+        android.opengl.Matrix.translateM(bhMatrix, 0, blackHoleX, 5f, -10f) // Летит чуть выше центра
+        android.opengl.Matrix.scaleM(bhMatrix, 0, 4f, 4f, 1f)
+        mBlackHole.draw(bhMatrix)
+        GLES20.glEnable(GLES20.GL_DEPTH_TEST)
         // 2. СОЛНЕЧНАЯ СИСТЕМА
         orbitAngle += 0.4f
+        systemTime += 0.03f
         val bodyInfos = mutableMapOf<SelectableBody, BodyRenderInfo>()
 
         // СОЛНЦЕ В ЦЕНТРЕ
@@ -125,8 +143,11 @@ class MyGLRenderer(private val context: Context) : GLSurfaceView.Renderer {
         val uranusSize = 1.3f
         bodyInfos[SelectableBody.URANUS] = BodyRenderInfo(drawBody(vPMatrix, orbitAngle * 0.1f, 35.0f, uranusSize, tUranus), uranusSize)
 
+        //val neptuneSize = 1.3f
+        //bodyInfos[SelectableBody.NEPTUNE] = BodyRenderInfo(drawBody(vPMatrix, orbitAngle * 0.08f, 40.0f, neptuneSize, tNeptune), neptuneSize)
+
         val neptuneSize = 1.3f
-        bodyInfos[SelectableBody.NEPTUNE] = BodyRenderInfo(drawBody(vPMatrix, orbitAngle * 0.08f, 40.0f, neptuneSize, tNeptune), neptuneSize)
+        bodyInfos[SelectableBody.NEPTUNE] = BodyRenderInfo(drawWaveBody(vPMatrix, orbitAngle * 0.08f, 40.0f, neptuneSize, tNeptune, systemTime), neptuneSize)
 
         drawSelectionCube(bodyInfos)
     }
@@ -195,5 +216,16 @@ class MyGLRenderer(private val context: Context) : GLSurfaceView.Renderer {
     fun getSelectedBodyName(): String {
         return selectableBodies[selectedBodyIndex].name
     }
+    private fun drawWaveBody(mvp: FloatArray, angle: Float, dist: Float, size: Float, textureId: Int, time: Float): FloatArray {
+        val mat = mvp.clone()
+        Matrix.rotateM(mat, 0, angle, 0f, 1f, 0f)
+        Matrix.translateM(mat, 0, dist, 0f, 0f)
+        val planetPos = mat.clone()
+        Matrix.rotateM(mat, 0, angle * 2f, 0f, 1f, 0f)
+        Matrix.scaleM(mat, 0, size, size, size)
+        mWaveSphere.draw(mat, textureId, time)
+        return planetPos
+    }
+
 
 }
