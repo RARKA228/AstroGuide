@@ -191,4 +191,9 @@ class MyGLRenderer(private val context: Context) : GLSurfaceView.Renderer {
             selectableBodies.size - 1
         }
     }
+
+    fun getSelectedBodyName(): String {
+        return selectableBodies[selectedBodyIndex].name
+    }
+
 }
